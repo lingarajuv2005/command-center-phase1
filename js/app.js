@@ -11,9 +11,10 @@ let user=null,ws=localStorage.ws==='office'?'office':'personal',tab='home',sub=n
 document.documentElement.dataset.theme=localStorage.theme||'light';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js');
 
-initAuth(async u=>{user=u;stopAll();lockAll();$('#lock').hidden=true;$('#app').hidden=!u;if(u)await go(ws)});
+initAuth(async u=>{user=u;stopAll();//lockAll();$('#lock').hidden=true;$('#app').hidden=!u;if(u)await go(ws)});
 
-async function go(w){ws=w;localStorage.ws=w;tab='home';sub=null;stopAll();shell();await ensureUnlocked(user.uid,w);last=Date.now();view()}
+async function go(w){ws=w;localStorage.ws=w;tab='home';sub=null;stopAll();shell();//await ensureUnlocked(user.uid,w);
+                     last=Date.now();view()}
 function shell(){
  $('#app').innerHTML='<header><b>⌘ Command Center</b><select id="ws"><option value="personal"'+(ws==='personal'?' selected':'')+'>Personal</option><option value="office"'+(ws==='office'?' selected':'')+'>Office</option></select><span id="sync" class="mu"></span><button class="btn ghost" id="out" title="'+esc(user.email)+'">Logout</button></header><nav>'+TABS[ws].map(t=>'<button data-t="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>').join('')+'</nav><main id="main"></main>';
  $('#ws').onchange=e=>go(e.target.value);$('#out').onclick=()=>signOut(auth);
