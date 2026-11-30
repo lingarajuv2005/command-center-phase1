@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      // Only the listed collections, only for the owner. Personal and Office stay separate by name.
+      match /{col}/{docId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid
+          && col in ['personal_tasks','personal_study','personal_money','personal_duty','personal_training',
+                     'office_tasks','office_work','office_projects','office_notes'];
+      }
+    }
+  }
+}
