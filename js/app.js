@@ -4,7 +4,7 @@ import {collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/
 import {initAuth} from './auth.js';
 import {TABS,COLS} from './config.js';
 import {mountCollection,stopAll,track,esc} from './crud.js';
-import {ensureUnlocked,isUnlocked,lockAll,minutes,changePin} from './pin.js';
+// import {ensureUnlocked,isUnlocked,lockAll,minutes,changePin} from './pin.js';
 import {exportBackup,importBackup} from './backup.js';
 const $=s=>document.querySelector(s);
 let user=null,ws=localStorage.ws==='office'?'office':'personal',tab='home',sub=null,last=Date.now(),locking=false;
